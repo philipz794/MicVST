@@ -4,6 +4,17 @@ All notable changes to MicVST are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Plugin rows in the chain now show the plugin's own name instead of its file name - the
+  same name the picker lists. This matters for shell plugins: every Waves plugin lives in
+  the same `WaveShell1-VST3` file, so a chain with several of them used to show the same
+  name on every row.
+
+### Fixed
+- The confirmation dialog for removing a Stereo -> Mono link called it "Mono -> Stereo".
+
 ## [1.2.0] - 2026-11-02
 
 ### Added

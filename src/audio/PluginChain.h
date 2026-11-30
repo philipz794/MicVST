@@ -17,10 +17,26 @@ public:
     // uniqueId: unterscheidet Plugins, die sich eine Datei teilen (Shell-Plugins wie
     // WaveShell bringen hunderte Typen hinter EINEM Pfad mit). 0 = internes Glied bzw.
     // aus einer Config vor Einführung des Feldes geladen.
+    // name: Anzeigename aus der PluginDescription, siehe displayName(). Wird nicht
+    // persistiert -- der Restore geht über dieselbe Description und füllt ihn neu.
     // hotkey: liegt am Eintrag (wie bypassed), damit er beim Umsortieren mitwandert.
     struct Entry { NodeID node; juce::String fileOrId; bool bypassed = false; int uniqueId = 0;
+                   juce::String name;
                    Hotkey hotkey;
-                   bool isBuiltIn() const { return fileOrId.startsWith ("builtin:"); } };
+                   bool isBuiltIn() const { return fileOrId.startsWith ("builtin:"); }
+
+                   // Name für die UI. NICHT der Dateiname: bei Shell-Dateien hießen damit
+                   // alle Plugins gleich ("WaveShell1-VST3 14.0"). Der Name aus der
+                   // PluginDescription ist bei Shells der Klassenname ("Renaissance Vox")
+                   // und bei allen anderen derselbe, den auch der Picker zeigt.
+                   // Fallback Dateiname nur, falls die Description keinen Namen hatte.
+                   juce::String displayName() const
+                   {
+                       if (fileOrId == monoToStereoId) return "Mono -> Stereo";
+                       if (fileOrId == stereoToMonoId) return "Stereo -> Mono";
+                       return name.isNotEmpty() ? name
+                                                : juce::File (fileOrId).getFileNameWithoutExtension();
+                   } };
 
     PluginChain (juce::AudioProcessorGraph& graph,
                  NodeID inputNode, NodeID outputNode);

@@ -231,9 +231,7 @@ void PluginListView::Row::paint (juce::Graphics& g)
         }
 
     // Name (auf den Platz links der Latenz-Spalte begrenzt).
-    const auto name = e.fileOrId == PluginChain::monoToStereoId ? juce::String ("Mono -> Stereo")
-                    : e.fileOrId == PluginChain::stereoToMonoId ? juce::String ("Stereo -> Mono")
-                    : juce::File (e.fileOrId).getFileNameWithoutExtension();
+    const auto name = e.displayName();
     g.setColour (e.bypassed ? juce::Colours::grey : juce::Colours::white);
     g.drawText (name, 28, 0, latLeft - 6 - 28, b.getHeight(), juce::Justification::centredLeft);
 
@@ -450,8 +448,7 @@ void PluginListView::requestRemove (int index)
     const auto& es = engine.getChain().entries();
     if (! juce::isPositiveAndBelow (index, (int) es.size())) return;
     const auto& e = es[(size_t) index];
-    const auto name = e.isBuiltIn() ? juce::String ("Mono -> Stereo")
-                                    : juce::File (e.fileOrId).getFileNameWithoutExtension();
+    const auto name = e.displayName();
 
     // Sicherheitsabfrage. Der Dialog ist asynchron -> die auslösende Row bleibt am Leben,
     // bis OK gedrückt wird (das eigentliche Entfernen passiert erst im Callback).

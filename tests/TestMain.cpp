@@ -334,6 +334,47 @@ struct HotkeyTest : juce::UnitTest
 };
 static HotkeyTest hotkeyTest;
 
+#include "audio/PluginChain.h"
+
+struct ChainEntryNameTest : juce::UnitTest
+{
+    ChainEntryNameTest() : juce::UnitTest ("ChainEntryName") {}
+    void runTest() override
+    {
+        auto entry = [] (const juce::String& fileOrId, const juce::String& pluginName)
+        {
+            PluginChain::Entry e;
+            e.fileOrId = fileOrId;
+            e.name     = pluginName;
+            return e;
+        };
+
+        // Der eigentliche Punkt: hinter EINER Shell-Datei stecken hunderte Plugins. Würde
+        // die Zeile den Dateinamen zeigen, hießen sie alle "WaveShell1-VST3 14.0".
+        beginTest ("plugins sharing a shell file keep their own names");
+        {
+            const juce::String shell ("C:/VST3/WaveShell1-VST3 14.0.vst3");
+            expectEquals (entry (shell, "Renaissance Vox").displayName(), juce::String ("Renaissance Vox"));
+            expectEquals (entry (shell, "C1 comp").displayName(),         juce::String ("C1 comp"));
+        }
+
+        beginTest ("plugin name wins over the file name");
+        expectEquals (entry ("C:/VST3/Pro-Q 3.vst3", "FabFilter Pro-Q 3").displayName(),
+                      juce::String ("FabFilter Pro-Q 3"));
+
+        beginTest ("no name -> file name without extension");
+        expectEquals (entry ("C:/VST3/ReaComp-standalone.vst3", {}).displayName(),
+                      juce::String ("ReaComp-standalone"));
+
+        beginTest ("built-in links use their own labels");
+        {
+            expectEquals (entry (PluginChain::monoToStereoId, {}).displayName(), juce::String ("Mono -> Stereo"));
+            expectEquals (entry (PluginChain::stereoToMonoId, {}).displayName(), juce::String ("Stereo -> Mono"));
+        }
+    }
+};
+static ChainEntryNameTest chainEntryNameTest;
+
 int main (int, char**)
 {
     PrintingTestRunner runner;
