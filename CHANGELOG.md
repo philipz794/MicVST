@@ -4,7 +4,7 @@ All notable changes to MicVST are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.2.1] - 2026-11-30
 
 ### Changed
 - Plugin rows in the chain now show the plugin's own name instead of its file name - the
@@ -169,6 +169,7 @@ project follows [Semantic Versioning](https://semver.org/).
 - Portable, statically linked `.exe` (no installer, no Visual C++ Redistributable).
 - GitHub Actions CI: build + unit tests on every push/PR, release build on tag.
 
+[1.2.1]: https://github.com/philipz794/MicVST/releases/tag/v1.2.1
 [1.2.0]: https://github.com/philipz794/MicVST/releases/tag/v1.2.0
 [1.1.1]: https://github.com/philipz794/MicVST/releases/tag/v1.1.1
 [1.1.0]: https://github.com/philipz794/MicVST/releases/tag/v1.1.0
