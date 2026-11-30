@@ -2,3 +2,4 @@ build/
 *.user
 .vs/
 _local/
+CLAUDE.md
