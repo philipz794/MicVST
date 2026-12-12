@@ -410,6 +410,12 @@ void AudioEngine::audioDeviceIOCallbackWithContext (const float* const* inputCha
                                                     int numSamples,
                                                     const juce::AudioIODeviceCallbackContext& context)
 {
+    // JUCE-WASAPI liest seine Flags VOR dem Warten auf das Capture-Event und ruft danach
+    // mit dem veralteten Stand noch einmal hierher -- also NACH audioDeviceStopped(), wenn
+    // der Player seine Puffer schon auf 1x1 / sampleRate 0 zurückgesetzt hat (Crash 0xC0000005,
+    // Issue #5). Das Flag fängt genau diesen einen späten Aufruf ab. Eine eigene Sperre ist
+    // nicht nötig: der AudioDeviceManager ruft Callback, AboutToStart und Stopped alle unter
+    // seinem audioCallbackLock auf, die drei laufen also nie gleichzeitig.
     if (! deviceActive.load (std::memory_order_acquire) || numSamples <= 0)
     {
         if (numSamples > 0)

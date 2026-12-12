@@ -138,7 +138,7 @@ private:
 
     std::unique_ptr<ScanCoordinator> scanner;      // != nullptr solange ein Scan läuft
     bool rescanQueued = false;   // merkt einen während des Scans angeforderten Folgescan vor
-    std::atomic<bool> deviceActive { false };      // schützt Audio-Callback vor verspäteten JUCE-WASAPI-Aufrufen nach stop()
+    std::atomic<bool> deviceActive { false };      // false zwischen Stopped und AboutToStart, siehe audioDeviceIOCallbackWithContext
     juce::Array<SkippedPlugin> skippedPlugins;     // persistiert im Cache
     juce::Array<PluginEntryState> pendingPlugins;  // Ketten-Restore wartet auf Scan-Ende
     juce::StringArray scanRoots() const;           // JUCE-Default-VST3-Orte + Custom-Ordner

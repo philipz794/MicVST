@@ -21,14 +21,9 @@ struct MicVSTDeviceManager : juce::AudioDeviceManager
             types.add (shared);
     }
 
-    juce::String preferredTypeName()
-    {
-        for (auto* t : getAvailableDeviceTypes())
-            if (t->getTypeName() == lowLatencyTypeName)
-                return lowLatencyTypeName;
-        return sharedTypeName;
-    }
-
+    // Reihenfolge der Versuche beim Öffnen: Low Latency zuerst, dann Shared. Low Latency
+    // kann KEINE Samplerate umrechnen -- laufen Mikro und Kabel mit verschiedenen Raten
+    // (z. B. 44,1/96 kHz gegen 48 kHz), scheitert das Öffnen dort, Shared klappt (Issue #5).
     juce::StringArray orderedTypeNames()
     {
         juce::StringArray available;

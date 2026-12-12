@@ -141,21 +141,17 @@ void DevicePanel::apply()
     if (updating) return;
 
     auto& dm = engine.getDeviceManager();
-    auto* type = dm.getCurrentDeviceTypeObject();
-    if (type == nullptr) return;
 
-    const auto ins  = type->getDeviceNames (true);
-    const auto outs = type->getDeviceNames (false);
+    // Gerätenamen direkt aus dem gewählten Eintrag lesen, NICHT per Index aus einer frisch
+    // abgefragten Liste: die kann sich seit refresh() geändert haben (Gerät ab-/angesteckt,
+    // Wechsel Low Latency <-> Shared), dann zeigte derselbe Index auf ein anderes Gerät.
+    const juce::String input = inBox.getSelectedId() > 0 ? inBox.getText() : juce::String();
 
-    const int ii = inBox.getSelectedId() - 1;
-    juce::String input = juce::isPositiveAndBelow (ii, ins.size()) ? ins[ii] : juce::String();
+    // "(none)" (id 1) -> leer = kein Host-Output
+    const juce::String output = outBox.getSelectedId() >= 2 ? outBox.getText() : juce::String();
 
-    juce::String output;   // "(none)" (id 1) -> leer
-    const int oid = outBox.getSelectedId();
-    if (oid >= 2 && juce::isPositiveAndBelow (oid - 2, outs.size())) output = outs[oid - 2];
-
-    // Buffer-Wunsch: id 1 = Auto (0). Bei Auto den Geräte-Default explizit setzen,
-    // weil setDeviceConfig 0 als "unverändert" interpretiert (sonst kein Zurückstellen).
+    // Buffer-Wunsch: id 1 = Auto (0). setDeviceConfig gibt 0 als "Geräte-Default" an JUCE
+    // weiter -- so bekommt ein neues Gerät nicht den Default des alten.
     int buf = 0;
     if (bufBox.isVisible() && bufBox.getSelectedId() >= 2)
     {
