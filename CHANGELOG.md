@@ -4,6 +4,28 @@ All notable changes to MicVST are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 project follows [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-12
+
+### Added
+- F13-F24 can now be used as plugin hotkeys, with or without Ctrl/Alt/Shift/Win
+  ([#4](https://github.com/philipz794/MicVST/issues/4)). Most keyboards don't have these
+  keys, but an Elgato Stream Deck and similar devices can send them. That gives you hotkeys
+  that don't clash with games, and no modifier presses leak into the game.
+
+### Fixed
+- Picking a microphone and an output that run at different sample rates (for example a USB
+  mic at 44.1 or 96 kHz and CABLE Input at 48 kHz) no longer leaves the input list empty
+  ([#5](https://github.com/philipz794/MicVST/issues/5)). MicVST's low-latency mode can't
+  convert between sample rates. For such a pair MicVST now falls back to the regular Windows
+  audio mode, which can. The buffer-size choice is hidden in that mode. Thanks to
+  @KernelLand32 for the fix ([#6](https://github.com/philipz794/MicVST/pull/6)).
+- A crash when switching audio devices
+  ([#5](https://github.com/philipz794/MicVST/issues/5)). Windows audio could deliver one
+  more audio block after the device had already been stopped.
+- With the buffer size on "Auto", switching devices no longer carries the old device's
+  buffer size over to the new one.
+- Switching devices right after one was plugged in or removed could pick the wrong device.
+
 ## [1.2.1] - 2026-11-30
 
 ### Changed
@@ -169,6 +191,7 @@ project follows [Semantic Versioning](https://semver.org/).
 - Portable, statically linked `.exe` (no installer, no Visual C++ Redistributable).
 - GitHub Actions CI: build + unit tests on every push/PR, release build on tag.
 
+[1.3.0]: https://github.com/philipz794/MicVST/releases/tag/v1.3.0
 [1.2.1]: https://github.com/philipz794/MicVST/releases/tag/v1.2.1
 [1.2.0]: https://github.com/philipz794/MicVST/releases/tag/v1.2.0
 [1.1.1]: https://github.com/philipz794/MicVST/releases/tag/v1.1.1
