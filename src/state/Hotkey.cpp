@@ -5,7 +5,7 @@ namespace
     // Win32-Modifier-Bits (winuser.h), hier dupliziert statt windows.h einzubinden.
     constexpr int modAlt = 0x0001, modControl = 0x0002, modShift = 0x0004, modWin = 0x0008;
 
-    constexpr int vkF1 = 0x70, vkF12 = 0x7B;
+    constexpr int vkF1 = 0x70, vkF24 = 0x87;   // VK_F1..VK_F24 sind zusammenhaengend
 
     // Ziffernblock: VK_NUMPAD0..9 = 0x60..0x69, danach VK_MULTIPLY, VK_ADD, VK_SEPARATOR,
     // VK_SUBTRACT, VK_DECIMAL, VK_DIVIDE = 0x6A..0x6F. Ein zusammenhaengender Block.
@@ -36,7 +36,7 @@ juce::String Hotkey::toDisplayString() const
     if (mods & modShift)   parts.add ("Shift");
     if (mods & modWin)     parts.add ("Win");
 
-    if (key >= vkF1 && key <= vkF12)
+    if (key >= vkF1 && key <= vkF24)
         parts.add ("F" + juce::String (key - vkF1 + 1));
     else if (key >= vkNumpad0 && key <= vkDivide)
         parts.add (numpadName (key));
@@ -50,7 +50,7 @@ bool isAllowedHotkeyVk (int vk)
 {
     if (vk >= 'A' && vk <= 'Z')             return true;   // VK_A..VK_Z
     if (vk >= '0' && vk <= '9')             return true;   // VK_0..VK_9
-    if (vk >= vkF1 && vk <= vkF12)          return true;
+    if (vk >= vkF1 && vk <= vkF24)          return true;
     if (vk >= vkNumpad0 && vk <= vkDivide)  return true;
     return false;
 }

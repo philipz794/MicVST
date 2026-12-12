@@ -73,7 +73,7 @@ boot (no window, engine running). For a stable setup, copy the `.exe` to a fixed
   windows
 - **Global hotkeys** to toggle individual plugins, working while MicVST sits in the tray and
   another app has focus. Click the hotkey field in a plugin row and press a key or combination -
-  letters, digits, F1-F12 and the numeric keypad, with or without Ctrl/Alt/Shift/Win; Esc clears.
+  letters, digits, F1-F24 and the numeric keypad, with or without Ctrl/Alt/Shift/Win; Esc clears.
   The hotkey moves with the plugin when you reorder the chain.
   MicVST only *watches* for the key and never claims it, so binding something like Ctrl+C does
   not stop copying from working. A key without a modifier therefore also fires while you use it

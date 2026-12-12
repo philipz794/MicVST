@@ -29,7 +29,7 @@ struct Hotkey
     juce::String toDisplayString() const;
 };
 
-// Taugt dieser Virtual-Key als Hotkey? Erlaubt sind A-Z, 0-9, F1-F12 und der komplette
+// Taugt dieser Virtual-Key als Hotkey? Erlaubt sind A-Z, 0-9, F1-F24 und der komplette
 // Ziffernblock (VK_NUMPAD0..9 sowie * + , - . /). Alles andere (Pfeile, Enter, Tab, ...)
 // wäre als globaler Hotkey entweder unbrauchbar oder würde die Bedienung anderer Programme
 // sabotieren.
@@ -52,6 +52,6 @@ bool isAllowedHotkeyVk (int vk);
 Hotkey hotkeyFromVirtualKey (int vk, int mods);
 
 // Fallback, wenn der physische VK nicht ermittelt werden konnte: aus JUCEs Tastencode
-// ableiten. Deckt zuverlässig A-Z, 0-9, F1-F12 und die Numpad-Ziffern ab (für die JUCE
+// ableiten. Deckt zuverlässig A-Z, 0-9, F1-F24 und die Numpad-Ziffern ab (für die JUCE
 // echte Extended-Codes liefert), nicht die Numpad-Operatoren.
 Hotkey hotkeyFromKeyCode (int juceKeyCode, bool ctrl, bool alt, bool shift, bool win);

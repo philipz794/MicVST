@@ -271,18 +271,26 @@ struct HotkeyTest : juce::UnitTest
                           juce::String ("Shift+Num+"));
             expectEquals (hotkeyFromVirtualKey ('K', modWin).toDisplayString(),
                           juce::String ("Win+K"));
+            expectEquals (hotkeyFromVirtualKey (0x7C, 0).toDisplayString(),
+                          juce::String ("F13"));
+            expectEquals (hotkeyFromVirtualKey (0x87, modCtrl).toDisplayString(),
+                          juce::String ("Ctrl+F24"));
         }
 
-        beginTest ("the allowed virtual keys are exactly letters, digits, F1-F12 and the numpad");
+        beginTest ("the allowed virtual keys are exactly letters, digits, F1-F24 and the numpad");
         {
             expect (isAllowedHotkeyVk ('A'));  expect (isAllowedHotkeyVk ('Z'));
             expect (isAllowedHotkeyVk ('0'));  expect (isAllowedHotkeyVk ('9'));
             expect (isAllowedHotkeyVk (0x70)); expect (isAllowedHotkeyVk (0x7B));
             expect (isAllowedHotkeyVk (0x60)); expect (isAllowedHotkeyVk (0x6F));
 
+            // F13-F24 senden z. B. Stream Decks (Issue #4).
+            expect (isAllowedHotkeyVk (0x7C));     // VK_F13
+            expect (isAllowedHotkeyVk (0x87));     // VK_F24
+
             // 0x6F (VK_DIVIDE) grenzt lueckenlos an 0x70 (VK_F1) -- dazwischen ist nichts
             // zu pruefen, der Block geht direkt in die F-Tasten ueber.
-            expect (! isAllowedHotkeyVk (0x7C));   // VK_F13
+            expect (! isAllowedHotkeyVk (0x88));   // direkt hinter VK_F24
             expect (! isAllowedHotkeyVk (0x5F));   // direkt unter VK_NUMPAD0
             expect (! isAllowedHotkeyVk (0xBB));   // VK_OEM_PLUS (Haupttastatur)
             expect (! isAllowedHotkeyVk (0x0D));   // VK_RETURN
@@ -297,7 +305,8 @@ struct HotkeyTest : juce::UnitTest
                           vkOemNecEqual = 0x92;
             expect (! hotkeyFromKeyCode (vkReturn | ext, true, false, false, false).isSet());
             expect (! hotkeyFromKeyCode (vkLeft   | ext, true, false, false, false).isSet());
-            expect (! hotkeyFromKeyCode (vkF13    | ext, true, false, false, false).isSet());
+            // F13 ist seit Issue #4 erlaubt (Stream Deck), JUCE liefert es als Extended-Code.
+            expect (hotkeyFromKeyCode (vkF13 | ext, false, false, false, false).key == vkF13);
             // KeyPress::numberPadDelete sitzt auf dem GETEILTEN VK_DELETE und liesse sich
             // nicht von der normalen Entf-Taste unterscheiden.
             expect (! hotkeyFromKeyCode (vkDelete | ext, true, false, false, false).isSet());

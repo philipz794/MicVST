@@ -60,7 +60,7 @@ PluginListView::HotkeyButton::HotkeyButton (PluginListView& ownerIn, int idx)
     else
     {
         tip << "Global hotkey to bypass this plugin - click, then press a key or combination. "
-            << "Letters, digits, F1-F12 and the numeric keypad are accepted, with or without "
+            << "Letters, digits, F1-F24 and the numeric keypad are accepted, with or without "
             << "Ctrl/Alt/Shift/Win. Esc clears.";
     }
     setTooltip (tip);
@@ -193,7 +193,7 @@ void PluginListView::Row::resized()
     r.removeFromRight (4);
     bypassBtn.setBounds (r.removeFromRight (80));
     r.removeFromRight (4);
-    // 92 px fassen die gaengigen Kombinationen bis "Ctrl+Shift+F12"; laengeres wird
+    // 92 px fassen die gaengigen Kombinationen bis "Ctrl+Shift+F24"; laengeres wird
     // abgekuerzt und steht im Tooltip.
     hotkeyBtn.setBounds (r.removeFromRight (92));
 }
